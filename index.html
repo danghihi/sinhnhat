@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống AI Tối Thượng - Mừng Sinh Nhật</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+        body { font-family: 'Montserrat', sans-serif; background: #0f172a; color: white; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-text { background: linear-gradient(90deg, #f472b6, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hidden-section { display: none; }
+        #video-feed { transform: scaleX(-1); border-radius: 1rem; }
+        .wheel-container { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+        #wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid #fbbf24; transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); }
+        .pig-btn { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .shake-input { animation: shake 0.2s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .pupil-container { transition: padding 0.1s; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- 1. MÀN HÌNH NHẬP MẬT KHẨU -->
+    <div id="section-login" class="glass p-8 rounded-2xl w-full max-w-md text-center shadow-2xl">
+        <h1 class="text-3xl font-bold mb-6 gradient-text">Hệ Thống AI Tối Mật</h1>
+        
+        <!-- Con heo theo dõi mật khẩu -->
+        <div class="pig-face relative mx-auto w-24 h-24 bg-pink-300 rounded-full mb-6 border-4 border-pink-500 shadow-inner z-10">
+            <!-- Tai heo -->
+            <div class="absolute -top-2 -left-2 w-8 h-8 bg-pink-400 rounded-full border-4 border-pink-500 z-[-1]"></div>
+            <div class="absolute -top-2 -right-2 w-8 h-8 bg-pink-400 rounded-full border-4 border-pink-500 z-[-1]"></div>
+            <!-- Mắt heo -->
+            <div class="absolute top-6 left-4 w-6 h-6 bg-white rounded-full border-2 border-black flex items-center p-0.5">
+                <div class="pupil w-2.5 h-2.5 bg-black rounded-full transition-transform transform translate-x-0"></div>
+            </div>
+            <div class="absolute top-6 right-4 w-6 h-6 bg-white rounded-full border-2 border-black flex items-center p-0.5">
+                <div class="pupil w-2.5 h-2.5 bg-black rounded-full transition-transform transform translate-x-0"></div>
+            </div>
+            <!-- Mũi heo -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-7 bg-pink-400 rounded-[50%] border-2 border-black flex justify-center items-center gap-1.5">
+                <div class="w-1.5 h-2.5 bg-black rounded-[50%]"></div>
+                <div class="w-1.5 h-2.5 bg-black rounded-[50%]"></div>
+            </div>
+        </div>
+
+        <p class="mb-4 text-gray-400">Vui lòng nhập mã truy cập để tiếp tục</p>
+        <input type="password" id="password" oninput="handlePasswordInput()" onfocus="focusPassword()" onblur="blurPassword()" class="w-full p-3 rounded-lg bg-gray-800 border border-pink-500 mb-4 text-center focus:outline-none focus:ring-2 focus:ring-pink-500 transition-transform tracking-widest font-bold" placeholder="Mật khẩu là gì ấy nhỉ?">
+        <button onclick="checkPassword()" class="w-full bg-pink-600 hover:bg-pink-700 p-3 rounded-lg font-bold transition">TRUY CẬP</button>
+        <p id="login-error" class="text-red-500 mt-2 hidden">Sai rồi! Gợi ý: hoanganh...</p>
+    </div>
+
+    <!-- 2. MÀN HÌNH TÍNH VẬN MỆNH -->
+    <div id="section-destiny" class="hidden-section glass p-8 rounded-2xl w-full max-w-md text-center">
+        <h2 class="text-2xl font-bold mb-4">Dự Đoán Vận Mệnh 2024</h2>
+        <p class="mb-6">AI cần biết ngày bạn ra đời để "phán" cho chuẩn</p>
+        <div class="flex gap-2 mb-6">
+            <input type="number" id="dob-d" placeholder="Ngày" class="w-1/3 p-3 rounded-lg bg-gray-800 border border-yellow-500 text-center text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" min="1" max="31">
+            <input type="number" id="dob-m" placeholder="Tháng" class="w-1/3 p-3 rounded-lg bg-gray-800 border border-yellow-500 text-center text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" min="1" max="12">
+            <input type="number" id="dob-y" placeholder="Năm" class="w-1/3 p-3 rounded-lg bg-gray-800 border border-yellow-500 text-center text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" min="1900" max="2026">
+        </div>
+        <button onclick="calculateDestiny()" class="w-full bg-yellow-600 hover:bg-yellow-700 p-3 rounded-lg font-bold transition">TÍNH VẬN MỆNH</button>
+        <div id="destiny-result" class="mt-6 text-lg italic text-yellow-300"></div>
+    </div>
+
+    <!-- 3. MÀN HÌNH CHỤP ẢNH AI -->
+    <div id="section-camera" class="hidden-section glass p-8 rounded-2xl w-full max-w-xl text-center">
+        <h2 class="text-2xl font-bold mb-4">Nhận Diện Khuôn Mặt Chúc Mừng</h2>
+        <div class="relative mb-4 overflow-hidden rounded-xl border-4 border-pink-500 bg-black">
+            <video id="video-feed" autoplay playsinline class="w-full h-64 object-contain"></video>
+            <canvas id="photo-canvas" class="hidden w-full h-64 object-contain"></canvas>
+        </div>
+        <button id="btn-snap" onclick="takePhoto()" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full font-bold mb-4">
+            <i class="fas fa-camera mr-2"></i> CHỤP ẢNH NGAY
+        </button>
+        <div id="ai-greeting" class="mt-4 text-xl font-bold text-pink-400"></div>
+        <button id="btn-next-ad" onclick="showAds()" class="hidden-section mt-4 w-full bg-green-600 p-3 rounded-lg font-bold">TIẾP THEO</button>
+    </div>
+
+    <!-- 4. PHẦN QUẢNG CÁO HÀI HƯỚC -->
+    <div id="section-ads" class="hidden-section glass p-8 rounded-2xl w-full max-w-2xl text-center">
+        <div class="bg-red-900/50 p-4 rounded-lg mb-6 border border-red-500">
+            <h3 class="text-xl font-bold text-red-400">THÔNG BÁO TỪ DEVELOPER</h3>
+            <p class="text-sm">Do kinh phí eo hẹp (Hoàng Anh không mời đi ăn), chúng tôi buộc phải giới thiệu 10 sản phẩm quảng cáo sau để duy trì website...</p>
+        </div>
+        <div id="ad-content" class="min-h-[300px] flex flex-col items-center justify-center">
+            <!-- Sản phẩm sẽ hiện ở đây -->
+        </div>
+        <div class="mt-6 flex justify-between items-center">
+            <span id="ad-count" class="text-gray-400">Sản phẩm 1/10</span>
+            <button id="btn-next-ad-item" onclick="nextAd()" class="bg-yellow-600 px-6 py-2 rounded-lg font-bold">XEM TIẾP</button>
+        </div>
+    </div>
+
+    <!-- 5. VÒNG QUAY MAY MẮN -->
+    <div id="section-wheel" class="hidden-section glass p-8 rounded-2xl w-full max-w-md text-center">
+        <h2 class="text-2xl font-bold mb-6 gradient-text">VÒNG QUAY NHẬN QUÀ 10K</h2>
+        <div class="wheel-container mb-8">
+            <div id="wheel" class="flex items-center justify-center text-xs font-bold relative overflow-hidden" style="transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);">
+                <!-- Vòng quay sẽ được render bằng JS -->
+            </div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-white z-10"></div>
+        </div>
+        <button id="btn-spin" onclick="spinWheel()" class="w-full bg-gradient-to-r from-pink-500 to-yellow-500 p-4 rounded-xl font-black text-xl shadow-lg transition active:scale-95">QUAY NGAY (FREE)</button>
+        <p id="spin-result" class="mt-4 text-green-400 font-bold h-8"></p>
+    </div>
+
+    <!-- 6. KẾT THÚC & QUÀ BÍ ẨN -->
+    <div id="section-final" class="hidden-section glass p-8 rounded-2xl w-full max-w-md text-center">
+        <h2 class="text-4xl font-black mb-4 animate-bounce text-pink-500">CHÚC MỪNG SINH NHẬT!</h2>
+        <p class="mb-6 text-gray-300">Mọi thủ tục đã xong, giờ là lúc nhận phần quà lớn nhất đời bạn...</p>
+        
+        <div class="p-6 bg-white/5 rounded-xl mb-8">
+            <p class="italic text-gray-400 mb-2">"Hoàng Anh ơi Hoàng Anh hỡi,<br>Tuổi mới bớt béo, đời thêm tươi.<br>Vào đây nhận quà cho nó sướng,<br>Cả thế giới này thuộc về em!"</p>
+        </div>
+
+        <button onclick="goToPig()" class="pig-btn w-full bg-red-600 hover:bg-red-700 p-5 rounded-2xl font-black text-2xl shadow-[0_0_20px_rgba(220,38,38,0.5)]">
+            <i class="fas fa-gift mr-2"></i> NHẬN QUÀ BÍ ẨN NGAY
+        </button>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Tạo tiếng heo kêu bằng Web Audio API
+        function playPigSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime); // Âm trầm ụt ịt
+            osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.15);
+            gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.15);
+        }
+
+        // Hiệu ứng khi gõ mật khẩu và mắt heo nhìn theo
+        function focusPassword() {
+            const pupils = document.querySelectorAll('.pupil');
+            pupils.forEach(p => p.style.transform = 'translateY(8px)'); // Cúi xuống nhìn mật khẩu
+        }
+
+        function blurPassword() {
+            const pupils = document.querySelectorAll('.pupil');
+            pupils.forEach(p => p.style.transform = 'translate(0px, 0px)'); // Trở lại nhìn thẳng
+        }
+
+        function handlePasswordInput() {
+            playPigSound();
+            const input = document.getElementById('password');
+            input.classList.remove('shake-input');
+            void input.offsetWidth; // Reset animation
+            input.classList.add('shake-input');
+
+            // Cập nhật mắt heo di chuyển từ trái sang phải theo độ dài chữ
+            const pupils = document.querySelectorAll('.pupil');
+            const length = Math.min(input.value.length, 15); // Giới hạn số ký tự tính toán
+            const moveX = (length / 15) * 12; // Mắt liếc tối đa 12px
+            pupils.forEach(p => p.style.transform = `translate(${moveX}px, 8px)`);
+        }
+
+        const sections = ['login', 'destiny', 'camera', 'ads', 'wheel', 'final'];
+        let currentAdIndex = 0;
+
+        const ads = [
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=fat", title: "Máy Hút Mỡ Cấp Tốc", desc: "Dành riêng cho Hoàng Anh, hút 10kg tặng 1kg thịt ba chỉ.", rating: "1/5 sao - Khách bảo hút xong vẫn béo." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=dumb", title: "Thuốc Thông Minh 0đ", desc: "Giúp bớt ngơ ngác khi được tặng quà.", rating: "5/5 sao - Tác dụng phụ: Hay quên nợ." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=pig", title: "Combo 100 Gói Mì Tôm", desc: "Duy trì sự béo phì bền vững qua mùa sinh nhật.", rating: "4.5/5 sao - Hoàng Anh đã mua 10 đơn." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=cry", title: "Dịch Vụ Thuê Người Khóc Hộ", desc: "Khóc thuê lúc Hoàng Anh hết tiền tiêu.", rating: "2/5 sao - Khóc hơi giả trân." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=run", title: "Giày Chạy Bộ Chạy Bằng Cơm", desc: "Càng ăn nhiều chạy càng chậm.", rating: "1/5 sao - Phá hoại thể chất." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=sleep", title: "Gối Ôm Hình Đùi Gà", desc: "Để ngủ cũng thấy đói như Hoàng Anh.", rating: "5/5 sao - Đã bị Hoàng Anh cắn rách." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=mask", title: "Mặt Nạ Chống Xấu Hổ", desc: "Dùng khi đi ăn mà quên mang ví.", rating: "4/5 sao - Che được 99% độ dày da mặt." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=speak", title: "Loa Phát Thanh Tự Động", desc: "Phát câu 'Tôi béo nhưng tôi xinh' 24/7.", rating: "3/5 sao - Hơi ồn ào." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=money", title: "Ví Tiền Có Cánh", desc: "Tiền vừa vào là bay sạch ra quán trà sữa.", rating: "5/5 sao - Rất thực tế với chủ nhân." },
+            { img: "https://api.dicebear.com/7.x/bottts/svg?seed=end", title: "Gói Bảo Hiểm 'Ế Bền Vững'", desc: "Cam kết không ai rước cho đến khi giảm cân.", rating: "10/5 sao - Quá chuẩn không cần chỉnh." }
+        ];
+
+        function showSection(id) {
+            sections.forEach(s => document.getElementById(`section-${s}`).classList.add('hidden-section'));
+            document.getElementById(`section-${id}`).classList.remove('hidden-section');
+        }
+
+        // 1. Logic Login
+        function checkPassword() {
+            const pw = document.getElementById('password').value;
+            if (pw === 'hoanganhbeophi') {
+                showSection('destiny');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        // 2. Logic Destiny
+        function calculateDestiny() {
+            const d = document.getElementById('dob-d').value;
+            const m = document.getElementById('dob-m').value;
+            const y = document.getElementById('dob-y').value;
+            
+            if (!d || !m || !y) return alert('Nhập đầy đủ Ngày - Tháng - Năm sinh đi chứ!');
+            if (d < 1 || d > 31 || m < 1 || m > 12) return alert('Ngày tháng năm sinh ảo ma thế?');
+            
+            // Hiệu ứng chờ AI tính toán
+            document.getElementById('destiny-result').innerHTML = '<i class="fas fa-spinner fa-spin text-2xl text-pink-500 mb-2"></i><br>AI đang tính toán nghiệp chướng...';
+            
+            setTimeout(() => {
+                const results = [
+                    "Năm nay bạn sẽ béo thêm 5kg nhưng bù lại... bạn vẫn nghèo.",
+                    "Vận mệnh cho thấy bạn sắp được ăn một bữa thịnh soạn (nếu bạn tự trả tiền).",
+                    "Đường tình duyên của bạn phẳng lặng như mặt hồ... vì không có ai thèm bơi vào.",
+                    "Sao chiếu mệnh là Sao Chổi, cẩn thận đi đường kẻo rơi mất cái nết."
+                ];
+                const random = results[Math.floor(Math.random() * results.length)];
+                document.getElementById('destiny-result').innerText = "AI Phán: " + random;
+                speak("AI Phán: " + random); // Đọc luôn lời phán
+                
+                setTimeout(() => showSection('camera'), 4000);
+                startCamera();
+            }, 1500);
+        }
+
+        // 3. Logic Camera
+        async function startCamera() {
+            const video = document.getElementById('video-feed');
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Không mở được camera rồi! Chắc tại bạn béo quá AI sợ...");
+            }
+        }
+
+        function takePhoto() {
+            const video = document.getElementById('video-feed');
+            const canvas = document.getElementById('photo-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+            // Vẽ mũ sinh nhật (giả lập AI) - Cân chỉnh lại tọa độ để không bị che mất
+            const emojiSize = canvas.width * 0.18; // Kích thước mũ co giãn theo màn hình
+            ctx.font = `${emojiSize}px Arial`;
+            ctx.fillText("🎂", canvas.width/2 - (emojiSize/2), canvas.height * 0.25); // Hạ thấp xuống 1/4 khung hình
+            
+            const textSize = canvas.width * 0.05;
+            ctx.font = `bold ${textSize}px Montserrat, Arial`;
+            ctx.fillStyle = "#facc15";
+            ctx.textAlign = "center";
+            
+            // Thêm viền đen để chữ nổi bật trên mọi nền
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 3;
+            ctx.strokeText("SN VUI VẺ HOÀNG ANH!", canvas.width/2, canvas.height - (textSize + 10));
+            ctx.fillText("SN VUI VẺ HOÀNG ANH!", canvas.width/2, canvas.height - (textSize + 10));
+
+            video.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            document.getElementById('btn-snap').classList.add('hidden-section');
+            
+            const greeting = "AI: Nhìn cái mặt 'phú quý' này xem! Chúc mừng sinh nhật nhé Hoàng Anh béo phì!";
+            document.getElementById('ai-greeting').innerText = greeting;
+            speak(greeting);
+            
+            document.getElementById('btn-next-ad').classList.remove('hidden-section');
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel(); // Ngắt ngay giọng cũ để phản ứng tức thì
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'vi-VN';
+            msg.rate = 1.4; // Đọc nhanh hơn cho có vẻ AI nguy hiểm
+            msg.pitch = 1.1; // Chỉnh giọng hơi the thé tấu hài
+            window.speechSynthesis.speak(msg);
+        }
+
+        // 4. Logic Ads
+        function showAds() {
+            showSection('ads');
+            renderAd();
+            speak("Do kinh phí eo hẹp, chúng tôi cần giới thiệu quảng cáo các sản phẩm cho Hoàng Anh.");
+        }
+
+        function renderAd() {
+            const ad = ads[currentAdIndex];
+            const container = document.getElementById('ad-content');
+            container.innerHTML = `
+                <img src="${ad.img}" class="w-32 h-32 mb-4 bg-white rounded-full p-2">
+                <h4 class="text-2xl font-bold text-yellow-400">${ad.title}</h4>
+                <p class="text-lg my-2 italic">"${ad.desc}"</p>
+                <div class="text-sm text-pink-400 font-bold">Đánh giá: ${ad.rating}</div>
+            `;
+            document.getElementById('ad-count').innerText = `Sản phẩm ${currentAdIndex + 1}/10`;
+            speak(`${ad.title}. ${ad.desc}. Đánh giá: ${ad.rating}`);
+        }
+
+        function nextAd() {
+            currentAdIndex++;
+            if (currentAdIndex < ads.length) {
+                renderAd();
+            } else {
+                showSection('wheel');
+            }
+        }
+
+        // 5. Logic Wheel
+        let isSpinning = false;
+        
+        const wheelPrizes = [
+            "10.000đ", "Cái Nịt", "1 Cú Đấm", "Trừ 50k", "10.000đ", 
+            "Mất Lượt", "Tăng 5kg", "Ăn Chửi", "10.000đ", "Hát 1 bài"
+        ];
+        const wheelColors = ['#f472b6', '#3b82f6', '#facc15', '#10b981', '#8b5cf6', '#f472b6', '#3b82f6', '#facc15', '#10b981', '#8b5cf6'];
+
+        function initWheel() {
+            const wheel = document.getElementById('wheel');
+            let gradientParts = [];
+            wheelPrizes.forEach((prize, index) => {
+                const startAngle = index * 36;
+                const endAngle = (index + 1) * 36;
+                gradientParts.push(`${wheelColors[index]} ${startAngle}deg ${endAngle}deg`);
+                
+                // Thêm chữ vào từng múi của vòng quay
+                const item = document.createElement('div');
+                item.className = 'absolute top-0 left-1/2 w-10 h-[150px] -ml-5 origin-bottom font-bold text-[11px] text-gray-900 flex justify-center pt-4 text-center leading-tight drop-shadow-md';
+                item.style.transform = `rotate(${startAngle + 18}deg)`;
+                item.innerHTML = prize.replace(' ', '<br>'); // Xuống dòng cho chữ dài
+                wheel.appendChild(item);
+            });
+            wheel.style.background = `conic-gradient(${gradientParts.join(', ')})`;
+        }
+        
+        // Chạy khởi tạo vòng quay khi load
+        window.addEventListener('DOMContentLoaded', initWheel);
+
+        // Âm thanh tạch tạch của vòng quay
+        function playTickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 0.05);
+            osc.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const wheel = document.getElementById('wheel');
+            const resultText = document.getElementById('spin-result');
+            
+            // Chạy âm thanh vòng quay
+            let tickCount = 0;
+            const tickInterval = setInterval(() => {
+                playTickSound();
+                tickCount++;
+                if(tickCount > 35) clearInterval(tickInterval);
+            }, 100);
+
+            // Quay 5 vòng (1800deg) + dừng ở góc 342deg (để phần thưởng 10.000đ ở index 0 nằm chính giữa kim chỉ)
+            const extraDeg = 342; 
+            const totalDeg = 1800 + extraDeg; 
+            
+            wheel.style.transform = `rotate(${totalDeg}deg)`;
+            
+            setTimeout(() => {
+                resultText.innerText = "CHÚC MỪNG! BẠN ĐÃ TRÚNG 10.000đ (Trong mơ)";
+                speak("Ôi trời đất ơi, trúng mười nghìn kìa! Nhưng mà là tiền âm phủ nhé Hoàng Anh.");
+                setTimeout(() => showSection('final'), 3000);
+            }, 4000);
+        }
+
+        // 6. Final
+        function goToPig() {
+            speak("Đang chuyển tiếp đến chuồng heo gần nhất. Chúc Hoàng Anh về đúng nơi sản xuất vui vẻ!");
+            setTimeout(() => {
+                window.location.href = "https://www.google.com/search?q=chuồng+heo+gần+nhất&tbm=isch";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
